@@ -1,16 +1,43 @@
+
 // AUREVO starter store settings
-// Replace this with your WhatsApp number including country code, without + or spaces.
-// Example format for Pakistan: 923001234567
 const WHATSAPP_NUMBER = "923112464662";
 
-// These are demo products. Replace names, prices, descriptions and photo URLs
-// with your real products before you publish the shop.
 const products = [
-  { name: "The Everyday Chain", category: "MEN'S EDIT", price: "Rs. 1,199", description: "A clean, versatile everyday look.", image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=85" },
-  { name: "Sculpted Bracelet", category: "UNISEX EDIT", price: "Rs. 899", description: "A subtle finishing touch.", image: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=700&q=85" },
-  { name: "Golden Hour Pendant", category: "WOMEN'S EDIT", price: "Rs. 1,299", description: "Minimal detail, effortless style.", image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=85" },
-  { name: "Classic Ring", category: "UNISEX EDIT", price: "Rs. 799", description: "Made to complement your style.", image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=85" }
-  { name: "zezze", category: "UNISEX EDIT", price: "Rs. 799", description: "Made to complement your style.", image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=85"}
+  {
+    name: "The Everyday Chain",
+    category: "MEN'S EDIT",
+    price: "Rs. 1,199",
+    description: "A clean, versatile everyday look.",
+    image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=85"
+  },
+  {
+    name: "Sculpted Bracelet",
+    category: "UNISEX EDIT",
+    price: "Rs. 899",
+    description: "A subtle finishing touch.",
+    image: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=700&q=85"
+  },
+  {
+    name: "Golden Hour Pendant",
+    category: "WOMEN'S EDIT",
+    price: "Rs. 1,299",
+    description: "Minimal detail, effortless style.",
+    image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=85"
+  },
+  {
+    name: "Classic Ring",
+    category: "UNISEX EDIT",
+    price: "Rs. 799",
+    description: "Made to complement your style.",
+    image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=85"
+  },
+  {
+    name: "zezze",
+    category: "UNISEX EDIT",
+    price: "Rs. 799",
+    description: "Made to complement your style.",
+    image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=85"
+  }
 ];
 
 const grid = document.getElementById("productGrid");
@@ -42,9 +69,11 @@ document.getElementById("contactButton").href =
   WHATSAPP_NUMBER.includes("X") ? "https://wa.me/" : `https://wa.me/${WHATSAPP_NUMBER}`;
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
 document.getElementById("menuToggle").addEventListener("click", () => {
   document.getElementById("navLinks").classList.toggle("open");
 });
+
 document.querySelectorAll("#navLinks a").forEach(link => {
   link.addEventListener("click", () => document.getElementById("navLinks").classList.remove("open"));
 });
