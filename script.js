@@ -1,7 +1,7 @@
 // AUREVO starter store settings
 // Replace this with your WhatsApp number including country code, without + or spaces.
 // Example format for Pakistan: 923001234567
-const WHATSAPP_NUMBER = "923XXXXXXXXX";
+const WHATSAPP_NUMBER = "923112464662";
 
 // These are demo products. Replace names, prices, descriptions and photo URLs
 // with your real products before you publish the shop.
