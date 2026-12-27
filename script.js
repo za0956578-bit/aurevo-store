@@ -1,9 +1,8 @@
 
 // AUREVO starter store settings
-// Keep your existing WhatsApp number here.
 const WHATSAPP_NUMBER = "PASTE_YOUR_EXISTING_NUMBER_HERE";
 
-// All AUREVO products
+// AUREVO PRODUCTS
 const products = [
   {
     name: "chain hae jee",
@@ -69,15 +68,11 @@ const products = [
     description: "Made to complement your style.",
     image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=85"
   }
-
-  // Add new products here.
 ];
 
-// Find the product display area
-const grid = document.getElementById("productGrid");
-
-// Category sections
+// CATEGORY OPTIONS
 const categories = [
+  "ALL",
   "SETS",
   "RINGS",
   "BRACELETS",
@@ -86,30 +81,57 @@ const categories = [
   "EARRINGS"
 ];
 
-// Display products category by category
+// Website elements
+const grid = document.getElementById("productGrid");
+const filters = document.getElementById("categoryFilters");
+
+// Selected category
+let selectedCategory = "ALL";
+
+// Create category buttons
 categories.forEach((type) => {
+  const button = document.createElement("button");
 
-  // Get products belonging to this category
-  const categoryProducts = products.filter(
-    product => product.type === type
-  );
+  button.textContent = type;
+  button.className = "category-filter";
 
-  // Do not show empty categories
-  if (categoryProducts.length === 0) return;
+  if (type === "ALL") {
+    button.classList.add("active");
+  }
 
-  // Create category heading
-  const heading = document.createElement("h2");
-  heading.textContent = type;
-  heading.className = "category-heading";
-  heading.style.gridColumn = "1 / -1";
-  heading.style.width = "100%";
+  button.addEventListener("click", () => {
+    selectedCategory = type;
 
-  grid.appendChild(heading);
+    // Update active button
+    document.querySelectorAll(".category-filter").forEach(btn => {
+      btn.classList.remove("active");
+    });
 
-  // Display products in this category
-  categoryProducts.forEach((product) => {
+    button.classList.add("active");
 
+    // Show selected products
+    displayProducts();
+  });
+
+  filters.appendChild(button);
+});
+
+// Display products according to selected category
+function displayProducts() {
+  grid.innerHTML = "";
+
+  const filteredProducts = selectedCategory === "ALL"
+    ? products
+    : products.filter(product => product.type === selectedCategory);
+
+  if (filteredProducts.length === 0) {
+    grid.innerHTML = "<p>No products available in this category yet.</p>";
+    return;
+  }
+
+  filteredProducts.forEach((product) => {
     const card = document.createElement("article");
+
     card.className = "product-card";
 
     card.innerHTML = `
@@ -134,10 +156,9 @@ categories.forEach((type) => {
 
     grid.appendChild(card);
   });
+}
 
-});
-
-// WhatsApp ordering function
+// WhatsApp ordering
 function makeWhatsAppLink(product) {
   const message = encodeURIComponent(
     `Hello AUREVO! I am interested in ${product.name} (${product.price}). Is it available?`
@@ -149,6 +170,9 @@ function makeWhatsAppLink(product) {
 
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
 }
+
+// Show all products when website opens
+displayProducts();
 
 // Contact button
 document.getElementById("contactButton").href =
