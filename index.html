@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AUREVO — the art of everyday luxury. Discover minimalist jewellery for every day.">
+  <title>AUREVO | The Art of Everyday Luxury</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">EVERYDAY PIECES. TIMELESS STYLE.</div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="AUREVO home">AUREVO<span>.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav id="navLinks">
+      <a href="#home">Home</a><a href="#collections">Collections</a><a href="#products">Shop</a><a href="#story">Our Story</a>
+    </nav>
+    <a class="bag-link" href="#products">DISCOVER <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">A NEW KIND OF EVERYDAY LUXURY</p>
+        <h1>Details that<br><em>define</em> you.</h1>
+        <p class="hero-text">Thoughtfully chosen jewellery for your everyday moments and your unforgettable ones.</p>
+        <a class="button button-gold" href="#products">EXPLORE THE COLLECTION <span>↗</span></a>
+        <p class="hero-note">MINIMAL · MODERN · MADE TO BE YOURS</p>
+      </div>
+      <div class="hero-art" role="img" aria-label="Elegant gold jewellery styling">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-caption">THE AUREVO EDIT <span>01 / 01</span></div>
+      </div>
+    </section>
+
+    <section class="intro section-wrap">
+      <p class="eyebrow">THE AUREVO POINT OF VIEW</p>
+      <h2>Less, but <em>better.</em></h2>
+      <p>Jewellery should feel like you. Explore versatile pieces selected to bring a little confidence and character to the everyday.</p>
+    </section>
+
+    <section class="collections section-wrap" id="collections">
+      <div class="section-heading"><div><p class="eyebrow">FIND YOUR SIGNATURE</p><h2>Explore collections</h2></div><span>01 — 02</span></div>
+      <div class="collection-grid">
+        <a class="collection-card men-card" href="#products"><div class="collection-overlay"></div><div class="collection-label"><span>01 / THE EDIT</span><h3>For him</h3><b>EXPLORE ↗</b></div></a>
+        <a class="collection-card women-card" href="#products"><div class="collection-overlay"></div><div class="collection-label"><span>02 / THE EDIT</span><h3>For her</h3><b>EXPLORE ↗</b></div></a>
+      </div>
+    </section>
+
+    <section class="products section-wrap" id="products">
+      <div class="section-heading"><div><p class="eyebrow">THE FIRST EDITION</p><h2>Selected pieces</h2></div><span>CURATED FOR EVERY DAY</span></div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="small-note">Product photos, names and prices shown here are sample placeholders. Replace them with your actual stock details before publishing.</p>
+    </section>
+
+    <section class="story" id="story">
+      <div class="story-mark">A.</div>
+      <div><p class="eyebrow">A NOTE FROM AUREVO</p><h2>Make the everyday<br><em>feel exceptional.</em></h2>
+      <p>We believe personal style lives in the details. AUREVO is being built around accessible, thoughtfully selected jewellery that helps you express yours.</p>
+      <a href="#contact" class="text-link">GET TO KNOW US ↗</a></div>
+    </section>
+
+    <section class="contact section-wrap" id="contact">
+      <p class="eyebrow">LET'S CONNECT</p><h2>Your next favourite<br><em>piece is waiting.</em></h2>
+      <p>Questions about a piece or an order? Send us a message.</p>
+      <a class="button button-gold" id="contactButton" href="#">CHAT WITH AUREVO ON WHATSAPP ↗</a>
+      <p class="small-note">WhatsApp number needs to be added in <code>script.js</code>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#home">AUREVO<span>.</span></a>
+    <p>THE ART OF EVERYDAY LUXURY</p>
+    <div class="footer-links"><a href="#products">Shop</a><a href="#story">Our Story</a><a href="#contact">Contact</a></div>
+    <small>© <span id="year"></span> AUREVO. All rights reserved.</small>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
