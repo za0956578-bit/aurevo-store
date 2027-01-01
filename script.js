@@ -19,7 +19,7 @@ const RING = IMG("1605100804763-247f67b3557e");
 const BRACELET = IMG("1573408301185-9146fe634ad0");
 const PENDANT = IMG("1599643478518-a784e5dc4c8f");
 
-// ===== AUREVO PRODUCTS =====
+// ===== ALL AUREVO PRODUCTS =====
 // name, type, price, image, description
 
 const products = [
@@ -31,11 +31,7 @@ const products = [
 
   // RINGS
   ["Classic Ring", "ring", 799, RING, "Made to complement your style."],
-
-  ["New Golden Ring", "ring", 999,
-    "b3f7ef2693c6193d575b77e7e461e889.jpg",
-    "Elegant ring from the AUREVO collection."],
-
+  ["New Golden Ring", "ring", 999, "b3f7ef2693c6193d575b77e7e461e889.jpg", "Elegant ring from AUREVO."],
   ["Minimal Band", "ring", 699, RING, "Simple and comfortable."],
   ["Stone Accent Ring", "ring", 999, RING, "A little sparkle."],
 
@@ -47,20 +43,23 @@ const products = [
   ["Golden Hour Pendant", "pendant", 1299, PENDANT, "Minimal detail."],
   ["Bar Pendant", "pendant", 1099, PENDANT, "Clean lines."],
 
-  // JEWELLERY SETS - YOUR FIVE NEW IMAGES
+  // SETS
   ["AUREVO Set 01", "set", 1999, "set1.jpg", "Elegant jewellery set."],
-
   ["AUREVO Set 02", "set", 2199, "set2.png", "A beautiful matching set."],
-
   ["AUREVO Set 03", "set", 1899, "set3.pg", "Designed for everyday elegance."],
-
   ["AUREVO Set 04", "set", 2299, "set4.jpg", "A stylish jewellery combination."],
-
   ["AUREVO Set 05", "set", 2499, "set5.jpg", "A perfect addition to your collection."],
-
-  // EXISTING DEMO SETS
   ["Gift Set", "set", 1999, PENDANT, "Ready to gift."],
-  ["Chain and Ring Set", "set", 1799, CHAIN, "An easy matching pair."]
+  ["Chain and Ring Set", "set", 1799, CHAIN, "An easy matching pair."],
+
+  // EARRINGS - YOUR SEVEN NEW IMAGES
+  ["AUREVO Earrings 01", "earring", 799, "ear1.jpg", "Elegant everyday earrings."],
+  ["AUREVO Earrings 02", "earring", 899, "ear2.jpg", "A beautiful finishing touch."],
+  ["AUREVO Earrings 03", "earring", 999, "ear3.jpg", "Minimal and stylish."],
+  ["AUREVO Earrings 04", "earring", 1099, "ear4.jpg", "A statement for every occasion."],
+  ["AUREVO Earrings 05", "earring", 899, "ear5.jpg", "Simple and elegant."],
+  ["AUREVO Earrings 06", "earring", 1199, "ear6.jpg", "A touch of everyday luxury."],
+  ["AUREVO Earrings 07", "earring", 999, "ear7.jpg", "Designed to complete your look."]
 
 ].map(([name, type, price, image, description]) => ({
   name,
@@ -78,7 +77,8 @@ const FILTERS = {
   ring: "Rings",
   bracelet: "Bracelets",
   pendant: "Pendants",
-  set: "Sets"
+  set: "Sets",
+  earring: "Earrings"
 };
 
 const grid = document.getElementById("productGrid");
@@ -97,7 +97,7 @@ try {
 
 let activeType = "all";
 
-// ===== WEBSITE DESIGN =====
+// ===== WEBSITE STYLING =====
 
 document.head.insertAdjacentHTML("beforeend", `<style>
 
@@ -176,8 +176,6 @@ document.head.insertAdjacentHTML("beforeend", `<style>
     margin-bottom: 8px;
   }
 
-  /* MONEY BACK GUARANTEE */
-
   .aurevo-guarantee {
     max-width: 1000px;
     margin: 25px auto;
@@ -202,7 +200,7 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 
 </style>`);
 
-// ===== MONEY BACK GUARANTEE BANNER =====
+// ===== 7-DAY MONEY BACK GUARANTEE =====
 
 const guarantee = document.createElement("section");
 
@@ -211,11 +209,7 @@ guarantee.className = "aurevo-guarantee";
 guarantee.innerHTML = `
   <h3>7-DAY MONEY-BACK GUARANTEE</h3>
   <p>Shop with confidence at AUREVO.</p>
-  <p>
-    Not satisfied with your purchase?
-    Contact us within 7 days of receiving your order
-    to request a refund.
-  </p>
+  <p>Contact us within 7 days of receiving your order to request a refund.</p>
   <p>Terms and eligibility conditions apply.</p>
 `;
 
@@ -233,11 +227,7 @@ document.body.insertAdjacentHTML("beforeend", `
 
     <form id="orderForm">
 
-      <input
-        name="customer"
-        placeholder="Full name"
-        required
-      >
+      <input name="customer" placeholder="Full name" required>
 
       <input
         name="phone"
@@ -247,11 +237,7 @@ document.body.insertAdjacentHTML("beforeend", `
         required
       >
 
-      <input
-        name="city"
-        placeholder="City"
-        required
-      >
+      <input name="city" placeholder="City" required>
 
       <textarea
         name="address"
@@ -259,15 +245,10 @@ document.body.insertAdjacentHTML("beforeend", `
         required
       ></textarea>
 
-      <input
-        name="note"
-        placeholder="Ring size or other note (optional)"
-      >
+      <input name="note" placeholder="Ring size or other note (optional)">
 
       <select name="payment">
-        ${PAYMENT_METHODS.map(
-          (m) => `<option>${m}</option>`
-        ).join("")}
+        ${PAYMENT_METHODS.map((m) => `<option>${m}</option>`).join("")}
       </select>
 
       <button id="send" type="submit">
@@ -304,10 +285,7 @@ function changeQuantity(name, amount) {
   );
 
   try {
-    localStorage.setItem(
-      "aurevoCart",
-      JSON.stringify(cart)
-    );
+    localStorage.setItem("aurevoCart", JSON.stringify(cart));
   } catch {}
 
   showCart();
@@ -334,80 +312,61 @@ function showCart() {
   chosen().forEach((p) => {
 
     box.insertAdjacentHTML("beforeend", `
-
       <div class="row">
-
-        <span>
-          ${p.name} × ${cart[p.name]}
-        </span>
-
+        <span>${p.name} × ${cart[p.name]}</span>
         <span>
           <button type="button">−</button>
           <button type="button">+</button>
         </span>
-
       </div>
-
     `);
 
     const [minus, plus] =
       box.lastElementChild.querySelectorAll("button");
 
-    minus.onclick = () =>
-      changeQuantity(p.name, -1);
-
-    plus.onclick = () =>
-      changeQuantity(p.name, 1);
+    minus.onclick = () => changeQuantity(p.name, -1);
+    plus.onclick = () => changeQuantity(p.name, 1);
 
   });
 
   if (count) {
 
     box.insertAdjacentHTML("beforeend", `
-
       <p>
         Delivery: ${rs(DELIVERY_FEE)}
         <br>
-        <strong>
-          Total: ${rs(subtotal() + DELIVERY_FEE)}
-        </strong>
+        <strong>Total: ${rs(subtotal() + DELIVERY_FEE)}</strong>
       </p>
-
     `);
 
   }
 }
 
-// ===== SEARCH AND FILTERS =====
+// ===== SEARCH AND CATEGORY FILTERS =====
 
 const tools = document.createElement("div");
 
 tools.className = "tools";
 
 tools.innerHTML = `
-
   <input
     type="search"
     placeholder="Search products"
     aria-label="Search products"
   >
-
 `;
 
 const search = tools.querySelector("input");
 
-// ===== SHOW PRODUCTS =====
+// ===== DISPLAY PRODUCTS =====
 
 function showProducts() {
 
   const word = search.value.toLowerCase();
 
   const list = products.filter((p) =>
-
     (activeType === "all" || p.type === activeType) &&
-
     p.name.toLowerCase().includes(word)
-
   );
 
   grid.innerHTML = list.length
@@ -421,37 +380,26 @@ function showProducts() {
     card.className = "product-card";
 
     card.innerHTML = `
-
       <div class="product-image">
-
         <img
           src="${p.image}"
           alt="${p.name}"
           loading="lazy"
         >
-
       </div>
 
       <div class="product-info">
-
         <h3>${p.name}</h3>
-
         <p>${p.description}</p>
 
         <div class="product-bottom">
-
-          <span class="price">
-            ${rs(p.price)}
-          </span>
+          <span class="price">${rs(p.price)}</span>
 
           <button type="button" class="add">
             Add to cart
           </button>
-
         </div>
-
       </div>
-
     `;
 
     card.querySelector(".add").onclick = () =>
@@ -460,17 +408,15 @@ function showProducts() {
     grid.appendChild(card);
 
   });
-
 }
 
-// ===== CATEGORY BUTTONS =====
+// ===== CREATE CATEGORY BUTTONS =====
 
 Object.entries(FILTERS).forEach(([type, label]) => {
 
   const button = document.createElement("button");
 
   button.type = "button";
-
   button.textContent = label;
 
   button.setAttribute(
@@ -483,12 +429,7 @@ Object.entries(FILTERS).forEach(([type, label]) => {
     activeType = type;
 
     tools.querySelectorAll("button").forEach((b) => {
-
-      b.setAttribute(
-        "aria-pressed",
-        b === button
-      );
-
+      b.setAttribute("aria-pressed", b === button);
     });
 
     showProducts();
@@ -503,7 +444,7 @@ Object.entries(FILTERS).forEach(([type, label]) => {
 
 search.oninput = showProducts;
 
-// Add guarantee above the category filters
+// Place filters and guarantee above products
 grid.before(tools);
 tools.before(guarantee);
 
@@ -557,21 +498,16 @@ Payment: ${f.get("payment")}`;
 showProducts();
 showCart();
 
-// Contact button
 document.getElementById("contactButton").href =
   `https://wa.me/${WHATSAPP_NUMBER}`;
 
-// Current year
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
-// Mobile navigation
 document.getElementById("menuToggle").onclick = () =>
   document.getElementById("navLinks").classList.toggle("open");
 
 document.querySelectorAll("#navLinks a").forEach((a) => {
-
   a.onclick = () =>
     document.getElementById("navLinks").classList.remove("open");
-
 });
