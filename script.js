@@ -9,7 +9,7 @@ const IMG = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=cro
 // type: "chain", "ring", "bracelet", "pendant" or "set"
 // rating (1 to 5) and reviews: fill in ONLY from real customer feedback
 const products = [
-  { name: "chain hae jee", type: "chain", category: "MEN'S EDIT", price: "Rs. 1,199",
+  { name: "The Everyday Chain", type: "chain", category: "MEN'S EDIT", price: "Rs. 1,199",
     description: "A clean, versatile everyday look.", image: IMG("1611591437281-460bfbe1220a"), rating: 0, reviews: 0 },
   { name: "Sculpted Bracelet", type: "bracelet", category: "UNISEX EDIT", price: "Rs. 899",
     description: "A subtle finishing touch.", image: IMG("1573408301185-9146fe634ad0"), rating: 0, reviews: 0 },
@@ -17,7 +17,7 @@ const products = [
     description: "Minimal detail, effortless style.", image: IMG("1599643478518-a784e5dc4c8f"), rating: 0, reviews: 0 },
   { name: "Classic Ring", type: "ring", category: "UNISEX EDIT", price: "Rs. 799",
     description: "Made to complement your style.", image: IMG("1605100804763-247f67b3557e"), rating: 0, reviews: 0 },
-  // Example set: change the name, price and photo to your real one
+  // Example set: change or delete it
   { name: "Gift Set", type: "set", category: "WOMEN'S EDIT", price: "Rs. 1,999",
     description: "Matching pieces, ready to gift.", image: IMG("1599643478518-a784e5dc4c8f"), rating: 0, reviews: 0 }
 ];
