@@ -1,196 +1,103 @@
+// AUREVO store settings
+const WHATSAPP_NUMBER = "923112464662";
 
-// AUREVO starter store settings
-const WHATSAPP_NUMBER = "PASTE_YOUR_EXISTING_NUMBER_HERE";
+// Payment choices shown to customers. Remove any you don't accept.
+const PAYMENT_METHODS = ["Cash on Delivery", "JazzCash", "Easypaisa", "Bank Transfer"];
 
-// AUREVO PRODUCTS
+const IMG = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=700&q=85`;
+
+// type: "chain", "ring", "bracelet", "pendant" or "set"
+// rating (1 to 5) and reviews: fill in ONLY from real customer feedback
 const products = [
-  {
-    name: "chain hae jee",
-    category: "MEN'S EDIT",
-    type: "CHAINS",
-    price: "Rs. 1,199",
-    description: "A clean, versatile everyday look.",
-    image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=85"
-  },
-  {
-    name: "Sculpted Bracelet",
-    category: "UNISEX EDIT",
-    type: "BRACELETS",
-    price: "Rs. 899",
-    description: "A subtle finishing touch.",
-    image: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=700&q=85"
-  },
-  {
-    name: "Golden Hour Pendant",
-    category: "WOMEN'S EDIT",
-    type: "NECKLACES",
-    price: "Rs. 1,299",
-    description: "Minimal detail, effortless style.",
-    image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=85"
-  },
-  {
-    name: "Classic Ring",
-    category: "UNISEX EDIT",
-    type: "RINGS",
-    price: "Rs. 799",
-    description: "Made to complement your style.",
-    image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=85"
-  },
-  {
-    name: "The Everyday Chain",
-    category: "MEN'S EDIT",
-    type: "CHAINS",
-    price: "Rs. 1,199",
-    description: "A clean, versatile everyday look.",
-    image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=85"
-  },
-  {
-    name: "Sculpted Bracelet",
-    category: "UNISEX EDIT",
-    type: "BRACELETS",
-    price: "Rs. 899",
-    description: "A subtle finishing touch.",
-    image: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=700&q=85"
-  },
-  {
-    name: "Golden Hour Pendant",
-    category: "WOMEN'S EDIT",
-    type: "NECKLACES",
-    price: "Rs. 1,299",
-    description: "Minimal detail, effortless style.",
-    image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=85"
-  },
-  {
-    name: "Classic Ring",
-    category: "UNISEX EDIT",
-    type: "RINGS",
-    price: "Rs. 799",
-    description: "Made to complement your style.",
-    image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=85"
-  }
+  { name: "chain hae jee", type: "chain", category: "MEN'S EDIT", price: "Rs. 1,199",
+    description: "A clean, versatile everyday look.", image: IMG("1611591437281-460bfbe1220a"), rating: 0, reviews: 0 },
+  { name: "Sculpted Bracelet", type: "bracelet", category: "UNISEX EDIT", price: "Rs. 899",
+    description: "A subtle finishing touch.", image: IMG("1573408301185-9146fe634ad0"), rating: 0, reviews: 0 },
+  { name: "Golden Hour Pendant", type: "pendant", category: "WOMEN'S EDIT", price: "Rs. 1,299",
+    description: "Minimal detail, effortless style.", image: IMG("1599643478518-a784e5dc4c8f"), rating: 0, reviews: 0 },
+  { name: "Classic Ring", type: "ring", category: "UNISEX EDIT", price: "Rs. 799",
+    description: "Made to complement your style.", image: IMG("1605100804763-247f67b3557e"), rating: 0, reviews: 0 },
+  // Example set: change the name, price and photo to your real one
+  { name: "Gift Set", type: "set", category: "WOMEN'S EDIT", price: "Rs. 1,999",
+    description: "Matching pieces, ready to gift.", image: IMG("1599643478518-a784e5dc4c8f"), rating: 0, reviews: 0 }
 ];
 
-// CATEGORY OPTIONS
-const categories = [
-  "ALL",
-  "SETS",
-  "RINGS",
-  "BRACELETS",
-  "CHAINS",
-  "NECKLACES",
-  "EARRINGS"
-];
-
-// Website elements
+const FILTERS = { all: "All", chain: "Chains", ring: "Rings", bracelet: "Bracelets", pendant: "Pendants", set: "Sets" };
 const grid = document.getElementById("productGrid");
-const filters = document.getElementById("categoryFilters");
 
-// Selected category
-let selectedCategory = "ALL";
+document.head.insertAdjacentHTML("beforeend", `<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 0 24px; }
+  .filters button, .pay select { font: inherit; padding: 8px 16px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: #222; color: #fff; border-color: #222; }
+  .pay { display: block; margin: 8px 0; }
+  .pay select { width: 100%; }
+  .pay option { color: #000; }
+</style>`);
 
-// Create category buttons
-categories.forEach((type) => {
-  const button = document.createElement("button");
+function makeWhatsAppLink(product, payment) {
+  const message = encodeURIComponent(
+    `Hello AUREVO! I want to order ${product.name} (${product.price}).\nPayment: ${payment}\nMy name and address: `
+  );
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+}
 
-  button.textContent = type;
-  button.className = "category-filter";
+function ratingText(p) {
+  if (!p.reviews) return "No reviews yet";
+  const stars = Math.round(p.rating);
+  return `${"★".repeat(stars)}${"☆".repeat(5 - stars)} ${p.rating} (${p.reviews})`;
+}
 
-  if (type === "ALL") {
-    button.classList.add("active");
-  }
-
-  button.addEventListener("click", () => {
-    selectedCategory = type;
-
-    // Update active button
-    document.querySelectorAll(".category-filter").forEach(btn => {
-      btn.classList.remove("active");
-    });
-
-    button.classList.add("active");
-
-    // Show selected products
-    displayProducts();
-  });
-
-  filters.appendChild(button);
-});
-
-// Display products according to selected category
-function displayProducts() {
+function showProducts(type) {
   grid.innerHTML = "";
-
-  const filteredProducts = selectedCategory === "ALL"
-    ? products
-    : products.filter(product => product.type === selectedCategory);
-
-  if (filteredProducts.length === 0) {
-    grid.innerHTML = "<p>No products available in this category yet.</p>";
-    return;
-  }
-
-  filteredProducts.forEach((product) => {
+  products.filter((p) => type === "all" || p.type === type).forEach((product) => {
     const card = document.createElement("article");
-
     card.className = "product-card";
-
     card.innerHTML = `
-      <div class="product-image">
-        <img src="${product.image}" alt="${product.name}" loading="lazy">
-      </div>
-
+      <div class="product-image"><img src="${product.image}" alt="${product.name}" loading="lazy"></div>
       <div class="product-info">
         <p>${product.category}</p>
         <h3>${product.name}</h3>
+        <p>${ratingText(product)}</p>
         <p>${product.description}</p>
-
+        <label class="pay">Payment
+          <select>${PAYMENT_METHODS.map((m) => `<option>${m}</option>`).join("")}</select>
+        </label>
         <div class="product-bottom">
           <span class="price">${product.price}</span>
-          <a class="order-link"
-             href="${makeWhatsAppLink(product)}"
-             target="_blank"
-             rel="noopener">ORDER ↗</a>
+          <a class="order-link" target="_blank" rel="noopener">ORDER ↗</a>
         </div>
-      </div>
-    `;
-
+      </div>`;
+    const select = card.querySelector("select");
+    const link = card.querySelector(".order-link");
+    const update = () => (link.href = makeWhatsAppLink(product, select.value));
+    select.addEventListener("change", update);
+    update();
     grid.appendChild(card);
   });
 }
 
-// WhatsApp ordering
-function makeWhatsAppLink(product) {
-  const message = encodeURIComponent(
-    `Hello AUREVO! I am interested in ${product.name} (${product.price}). Is it available?`
-  );
+const filterBar = document.createElement("div");
+filterBar.className = "filters";
+Object.entries(FILTERS).forEach(([type, label]) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = label;
+  button.setAttribute("aria-pressed", type === "all");
+  button.addEventListener("click", () => {
+    filterBar.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b === button));
+    showProducts(type);
+  });
+  filterBar.appendChild(button);
+});
+grid.before(filterBar);
+showProducts("all");
 
-  if (WHATSAPP_NUMBER.includes("X")) {
-    return `https://wa.me/?text=${message}`;
-  }
+document.getElementById("contactButton").href = `https://wa.me/${WHATSAPP_NUMBER}`;
+document.getElementById("year").textContent = new Date().getFullYear();
 
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
-}
-
-// Show all products when website opens
-displayProducts();
-
-// Contact button
-document.getElementById("contactButton").href =
-  WHATSAPP_NUMBER.includes("X")
-    ? "https://wa.me/"
-    : `https://wa.me/${WHATSAPP_NUMBER}`;
-
-// Current year
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-// Mobile navigation
 document.getElementById("menuToggle").addEventListener("click", () => {
   document.getElementById("navLinks").classList.toggle("open");
 });
-
-document.querySelectorAll("#navLinks a").forEach(link => {
-  link.addEventListener("click", () => {
-    document.getElementById("navLinks").classList.remove("open");
-  });
+document.querySelectorAll("#navLinks a").forEach((link) => {
+  link.addEventListener("click", () => document.getElementById("navLinks").classList.remove("open"));
 });
