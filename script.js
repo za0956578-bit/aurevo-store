@@ -1,7 +1,12 @@
 
-// ===== AUREVO SETTINGS =====
+// =====================================
+// AUREVO - THE ART OF EVERYDAY LUXURY
+// =====================================
+
+// ===== SETTINGS =====
 const WHATSAPP_NUMBER = "PASTE_YOUR_EXISTING_NUMBER_HERE";
 const DELIVERY_FEE = 200;
+const DISCOUNT_PERCENT = 40;
 
 const PAYMENT_METHODS = [
   "Cash on Delivery",
@@ -10,73 +15,84 @@ const PAYMENT_METHODS = [
   "Bank Transfer"
 ];
 
-// ===== PRODUCT IMAGES =====
+// ===== IMAGE HELPER =====
 const IMG = (id) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=700&q=85`;
 
 const CHAIN = IMG("1611591437281-460bfbe1220a");
 const RING = IMG("1605100804763-247f67b3557e");
 const BRACELET = IMG("1573408301185-9146fe634ad0");
-const PENDANT = IMG("1599643478518-a784e5dc4c8f");
 
-// ===== ALL AUREVO PRODUCTS =====
-// name, type, price, image, description
+// ===== PRODUCT LIST =====
+// Format: name, category, original price, image, description
 
-const products = [
+const rawProducts = [
 
   // CHAINS
-  ["The Everyday Chain", "chain", 1199, CHAIN, "A clean everyday look."],
-  ["Slim Link Chain", "chain", 999, CHAIN, "Light and easy to layer."],
-  ["Bold Curb Chain", "chain", 1499, CHAIN, "A stronger statement piece."],
+  ["Everyday Chain 01", "chain", 1200, "ch1.jpg", "A clean everyday look."],
+  ["Everyday Chain 02", "chain", 1400, "ch2.jpg", "A stylish addition to your collection."],
+  ["Everyday Chain 03", "chain", 1600, "ch3.jpg", "A modern statement piece."],
 
   // RINGS
-  ["Classic Ring", "ring", 799, RING, "Made to complement your style."],
-  ["New Golden Ring", "ring", 999, "b3f7ef2693c6193d575b77e7e461e889.jpg", "Elegant ring from AUREVO."],
-  ["Minimal Band", "ring", 699, RING, "Simple and comfortable."],
-  ["Stone Accent Ring", "ring", 999, RING, "A little sparkle."],
+  ["AUREVO Ring 01", "ring", 1000, "ring1.jpg", "Elegant everyday ring."],
+  ["AUREVO Ring 02", "ring", 1200, "ring2.jpg", "A beautiful finishing touch."],
+  ["AUREVO Ring 03", "ring", 1400, "ring3.jpg", "Minimal and stylish."],
+  ["AUREVO Ring 04", "ring", 1100, "ring4.jpg", "Designed for everyday elegance."],
+  ["AUREVO Ring 05", "ring", 1300, "ring5.jpg", "A timeless accessory."],
+  ["AUREVO Ring 06", "ring", 1500, "ring6.jpg", "A touch of luxury."],
+  ["AUREVO Ring 07", "ring", 1600, "ring7.jpg", "Complete your look."],
 
   // BRACELETS
-  ["Sculpted Bracelet", "bracelet", 899, BRACELET, "A subtle finishing touch."],
-  ["Charm Bracelet", "bracelet", 949, BRACELET, "Small charms, soft style."],
+  ["AUREVO Bracelet 01", "bracelet", 1100, "brace1.jpg", "A subtle finishing touch."],
+  ["AUREVO Bracelet 02", "bracelet", 1200, "brace2.jpg", "Simple and elegant."],
+  ["AUREVO Bracelet 03", "bracelet", 1300, "brace3.jpg", "A stylish everyday accessory."],
+  ["AUREVO Bracelet 04", "bracelet", 1400, "brace4.jpg", "Designed to stand out."],
+  ["AUREVO Bracelet 05", "bracelet", 1500, "brace5.jpg", "A beautiful addition."],
+  ["AUREVO Bracelet 06", "bracelet", 1200, "brace6.jpg", "Modern and versatile."],
+  ["AUREVO Bracelet 07", "bracelet", 1350, "brace7.jpg", "A little everyday luxury."],
+  ["AUREVO Bracelet 08", "bracelet", 1450, "brace8.jpg", "A refined finishing touch."],
+  ["AUREVO Bracelet 09", "bracelet", 1600, "brace9.jpg", "Made to complement your style."],
 
-  // PENDANTS
-  ["Golden Hour Pendant", "pendant", 1299, PENDANT, "Minimal detail."],
-  ["Bar Pendant", "pendant", 1099, PENDANT, "Clean lines."],
+  // JEWELLERY SETS
+  ["AUREVO Set 01", "set", 2500, "set1.jpg", "Elegant jewellery set."],
+  ["AUREVO Set 02", "set", 2800, "set2.png", "A beautiful matching set."],
+  ["AUREVO Set 03", "set", 2200, "set.jpg", "Designed for everyday elegance."],
+  ["AUREVO Set 04", "set", 2900, "set4.jpg", "A stylish jewellery combination."],
+  ["AUREVO Set 05", "set", 3000, "set5.jpg", "A perfect addition to your collection."],
+  ["AUREVO Set 06", "set", 2600, "set6.jpg", "A beautiful statement set."],
+  ["AUREVO Set 07", "set", 2700, "set7.jpg", "A touch of everyday luxury."],
+  ["AUREVO Set 09", "set", 3200, "set9.jpg", "A special AUREVO collection set."],
 
-  // SETS
-  ["AUREVO Set 01", "set", 1999, "set1.jpg", "Elegant jewellery set."],
-  ["AUREVO Set 02", "set", 2199, "set2.png", "A beautiful matching set."],
-  ["AUREVO Set 03", "set", 1899, "set3.pg", "Designed for everyday elegance."],
-  ["AUREVO Set 04", "set", 2299, "set4.jpg", "A stylish jewellery combination."],
-  ["AUREVO Set 05", "set", 2499, "set5.jpg", "A perfect addition to your collection."],
-  ["Gift Set", "set", 1999, PENDANT, "Ready to gift."],
-  ["Chain and Ring Set", "set", 1799, CHAIN, "An easy matching pair."],
+  // EARRINGS
+  ["AUREVO Earrings 01", "earring", 1000, "ear1.jpg", "Elegant everyday earrings."],
+  ["AUREVO Earrings 02", "earring", 1100, "ear2.jpg", "A beautiful finishing touch."],
+  ["AUREVO Earrings 03", "earring", 1200, "ear3.jpg", "Minimal and stylish."],
+  ["AUREVO Earrings 04", "earring", 1300, "ear4.jpg", "A statement for every occasion."],
+  ["AUREVO Earrings 05", "earring", 1100, "ear5.jpg", "Simple and elegant."],
+  ["AUREVO Earrings 06", "earring", 1400, "ear6.jpg", "A touch of everyday luxury."],
+  ["AUREVO Earrings 07", "earring", 1250, "ear7.jpg", "Designed to complete your look."]
 
-  // EARRINGS - YOUR SEVEN NEW IMAGES
-  ["AUREVO Earrings 01", "earring", 799, "ear1.jpg", "Elegant everyday earrings."],
-  ["AUREVO Earrings 02", "earring", 899, "ear2.jpg", "A beautiful finishing touch."],
-  ["AUREVO Earrings 03", "earring", 999, "ear3.jpg", "Minimal and stylish."],
-  ["AUREVO Earrings 04", "earring", 1099, "ear4.jpg", "A statement for every occasion."],
-  ["AUREVO Earrings 05", "earring", 899, "ear5.jpg", "Simple and elegant."],
-  ["AUREVO Earrings 06", "earring", 1199, "ear6.jpg", "A touch of everyday luxury."],
-  ["AUREVO Earrings 07", "earring", 999, "ear7.jpg", "Designed to complete your look."]
+];
 
-].map(([name, type, price, image, description]) => ({
-  name,
-  type,
-  price,
-  image,
-  description
-}));
+// ===== CALCULATE 40% DISCOUNT =====
+const products = rawProducts.map(
+  ([name, type, originalPrice, image, description]) => ({
+    name,
+    type,
+    originalPrice,
+    discount: DISCOUNT_PERCENT,
+    price: Math.round(originalPrice * (1 - DISCOUNT_PERCENT / 100)),
+    image,
+    description
+  })
+);
 
-// ===== CATEGORY FILTERS =====
-
+// ===== CATEGORIES =====
 const FILTERS = {
   all: "All",
   chain: "Chains",
   ring: "Rings",
   bracelet: "Bracelets",
-  pendant: "Pendants",
   set: "Sets",
   earring: "Earrings"
 };
@@ -86,7 +102,6 @@ const grid = document.getElementById("productGrid");
 const rs = (n) => `Rs. ${n.toLocaleString("en-PK")}`;
 
 // ===== CART STORAGE =====
-
 let cart = {};
 
 try {
@@ -98,7 +113,6 @@ try {
 let activeType = "all";
 
 // ===== WEBSITE STYLING =====
-
 document.head.insertAdjacentHTML("beforeend", `<style>
 
   .tools {
@@ -134,11 +148,6 @@ document.head.insertAdjacentHTML("beforeend", `<style>
   #send {
     background: #222 !important;
     color: #fff !important;
-  }
-
-  .tools button:hover,
-  .add:hover {
-    opacity: 0.75;
   }
 
   .add {
@@ -179,7 +188,7 @@ document.head.insertAdjacentHTML("beforeend", `<style>
   .aurevo-guarantee {
     max-width: 1000px;
     margin: 25px auto;
-    padding: 20px;
+    padding: 22px;
     text-align: center;
     background: #171717;
     color: #d8bd82;
@@ -198,10 +207,51 @@ document.head.insertAdjacentHTML("beforeend", `<style>
     font-size: 14px;
   }
 
+  .aurevo-offer {
+    text-align: center;
+    margin: 20px auto;
+    padding: 12px;
+    background: #b99a58;
+    color: #171717;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+
+  .original-price {
+    text-decoration: line-through;
+    color: #888;
+    margin-right: 7px;
+  }
+
+  .discount-price {
+    color: #a22;
+    font-weight: bold;
+  }
+
+  .discount-label {
+    display: inline-block;
+    background: #a22;
+    color: white;
+    padding: 4px 8px;
+    font-size: 12px;
+    margin: 5px 0;
+  }
+
+  .saving-text {
+    color: #237b43;
+    font-size: 13px;
+    font-weight: bold;
+  }
+
 </style>`);
 
-// ===== 7-DAY MONEY BACK GUARANTEE =====
+// ===== 40% OFF PROMOTION =====
+const offer = document.createElement("div");
 
+offer.className = "aurevo-offer";
+offer.textContent = "EXCLUSIVE AUREVO OFFER — FLAT 40% OFF ON ALL ITEMS";
+
+// ===== 7-DAY GUARANTEE =====
 const guarantee = document.createElement("section");
 
 guarantee.className = "aurevo-guarantee";
@@ -214,7 +264,6 @@ guarantee.innerHTML = `
 `;
 
 // ===== CART AND CHECKOUT =====
-
 document.body.insertAdjacentHTML("beforeend", `
 
   <button id="cartButton" type="button"></button>
@@ -267,7 +316,6 @@ document.body.insertAdjacentHTML("beforeend", `
 const dialog = document.getElementById("checkout");
 
 // ===== CART FUNCTIONS =====
-
 const chosen = () =>
   products.filter((p) => cart[p.name] > 0);
 
@@ -292,7 +340,6 @@ function changeQuantity(name, amount) {
 }
 
 // ===== DISPLAY CART =====
-
 function showCart() {
 
   const count = chosen().reduce(
@@ -330,7 +377,6 @@ function showCart() {
   });
 
   if (count) {
-
     box.insertAdjacentHTML("beforeend", `
       <p>
         Delivery: ${rs(DELIVERY_FEE)}
@@ -338,12 +384,10 @@ function showCart() {
         <strong>Total: ${rs(subtotal() + DELIVERY_FEE)}</strong>
       </p>
     `);
-
   }
 }
 
-// ===== SEARCH AND CATEGORY FILTERS =====
-
+// ===== SEARCH =====
 const tools = document.createElement("div");
 
 tools.className = "tools";
@@ -359,7 +403,6 @@ tools.innerHTML = `
 const search = tools.querySelector("input");
 
 // ===== DISPLAY PRODUCTS =====
-
 function showProducts() {
 
   const word = search.value.toLowerCase();
@@ -389,16 +432,37 @@ function showProducts() {
       </div>
 
       <div class="product-info">
+
+        <span class="discount-label">
+          ${p.discount}% OFF
+        </span>
+
         <h3>${p.name}</h3>
+
         <p>${p.description}</p>
 
+        <div class="product-pricing">
+          <span class="original-price">
+            ${rs(p.originalPrice)}
+          </span>
+
+          <span class="discount-price">
+            ${rs(p.price)}
+          </span>
+        </div>
+
+        <p class="saving-text">
+          You save ${rs(p.originalPrice - p.price)}
+        </p>
+
         <div class="product-bottom">
-          <span class="price">${rs(p.price)}</span>
 
           <button type="button" class="add">
             Add to cart
           </button>
+
         </div>
+
       </div>
     `;
 
@@ -410,8 +474,7 @@ function showProducts() {
   });
 }
 
-// ===== CREATE CATEGORY BUTTONS =====
-
+// ===== CATEGORY BUTTONS =====
 Object.entries(FILTERS).forEach(([type, label]) => {
 
   const button = document.createElement("button");
@@ -440,16 +503,15 @@ Object.entries(FILTERS).forEach(([type, label]) => {
 
 });
 
-// ===== SEARCH =====
-
+// ===== SEARCH FUNCTION =====
 search.oninput = showProducts;
 
-// Place filters and guarantee above products
+// Add promotion and guarantee above products
 grid.before(tools);
 tools.before(guarantee);
+guarantee.before(offer);
 
-// ===== CHECKOUT =====
-
+// ===== CHECKOUT BUTTON =====
 document.getElementById("cartButton").onclick = () =>
   dialog.showModal();
 
@@ -457,7 +519,6 @@ document.getElementById("close").onclick = () =>
   dialog.close();
 
 // ===== WHATSAPP ORDER =====
-
 document.getElementById("orderForm").onsubmit = (event) => {
 
   event.preventDefault();
@@ -470,11 +531,11 @@ document.getElementById("orderForm").onsubmit = (event) => {
 
   const items = chosen()
     .map((p) =>
-      `${p.name} x ${cart[p.name]} = ${rs(p.price * cart[p.name])}`
+      `${p.name} x ${cart[p.name]} | Original: ${rs(p.originalPrice)} | 40% OFF | Sale price: ${rs(p.price)}`
     )
     .join("\n");
 
-  const message = `New AUREVO order
+  const message = `New AUREVO Order
 
 ${items}
 
@@ -494,16 +555,18 @@ Payment: ${f.get("payment")}`;
 };
 
 // ===== INITIALIZE WEBSITE =====
-
 showProducts();
 showCart();
 
+// Contact button
 document.getElementById("contactButton").href =
   `https://wa.me/${WHATSAPP_NUMBER}`;
 
+// Current year
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
+// Mobile navigation
 document.getElementById("menuToggle").onclick = () =>
   document.getElementById("navLinks").classList.toggle("open");
 
