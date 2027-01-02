@@ -4,7 +4,11 @@
 // =====================================
 
 // ===== SETTINGS =====
-const WHATSAPP_NUMBER = "PASTE_YOUR_EXISTING_NUMBER_HERE";
+
+// Your WhatsApp number in international format.
+// 03112464662 becomes 923112464662.
+const WHATSAPP_NUMBER = "923112464662";
+
 const DELIVERY_FEE = 200;
 const DISCOUNT_PERCENT = 40;
 
@@ -15,19 +19,11 @@ const PAYMENT_METHODS = [
   "Bank Transfer"
 ];
 
-// ===== IMAGE HELPER =====
-const IMG = (id) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=700&q=85`;
-
-const CHAIN = IMG("1611591437281-460bfbe1220a");
-const RING = IMG("1605100804763-247f67b3557e");
-const BRACELET = IMG("1573408301185-9146fe634ad0");
-
 // ===== PRODUCT LIST =====
-// Format: name, category, original price, image, description
+// Prices below are sample original prices.
+// Change them to your actual product prices before advertising.
 
 const rawProducts = [
-
   // CHAINS
   ["Everyday Chain 01", "chain", 1200, "ch1.jpg", "A clean everyday look."],
   ["Everyday Chain 02", "chain", 1400, "ch2.jpg", "A stylish addition to your collection."],
@@ -71,10 +67,10 @@ const rawProducts = [
   ["AUREVO Earrings 05", "earring", 1100, "ear5.jpg", "Simple and elegant."],
   ["AUREVO Earrings 06", "earring", 1400, "ear6.jpg", "A touch of everyday luxury."],
   ["AUREVO Earrings 07", "earring", 1250, "ear7.jpg", "Designed to complete your look."]
-
 ];
 
-// ===== CALCULATE 40% DISCOUNT =====
+// ===== CALCULATE DISCOUNTED PRICES =====
+
 const products = rawProducts.map(
   ([name, type, originalPrice, image, description]) => ({
     name,
@@ -88,6 +84,7 @@ const products = rawProducts.map(
 );
 
 // ===== CATEGORIES =====
+
 const FILTERS = {
   all: "All",
   chain: "Chains",
@@ -102,6 +99,7 @@ const grid = document.getElementById("productGrid");
 const rs = (n) => `Rs. ${n.toLocaleString("en-PK")}`;
 
 // ===== CART STORAGE =====
+
 let cart = {};
 
 try {
@@ -113,145 +111,178 @@ try {
 let activeType = "all";
 
 // ===== WEBSITE STYLING =====
+
 document.head.insertAdjacentHTML("beforeend", `<style>
 
-  .tools {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
-    margin: 25px 0;
-  }
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 25px 0;
+}
 
-  .tools button,
-  .tools input,
-  .add,
-  #checkout button,
-  #checkout input,
-  #checkout select,
-  #checkout textarea,
-  #cartButton {
-    font: inherit;
-    padding: 10px 14px;
-    border: 1px solid #222;
-    background: #fff;
-    color: #222;
-  }
+.tools button,
+.tools input,
+.add,
+#checkout button,
+#checkout input,
+#checkout select,
+#checkout textarea,
+#cartButton {
+  font: inherit;
+  padding: 10px 14px;
+  border: 1px solid #222;
+  background: #fff;
+  color: #222;
+}
 
-  .tools button {
-    cursor: pointer;
-    border-radius: 25px;
-  }
+.tools button {
+  cursor: pointer;
+  border-radius: 25px;
+}
 
-  .tools button[aria-pressed="true"],
-  #cartButton,
-  #send {
-    background: #222 !important;
-    color: #fff !important;
-  }
+.tools button[aria-pressed="true"],
+#cartButton,
+#send {
+  background: #222 !important;
+  color: #fff !important;
+}
 
-  .add {
-    cursor: pointer;
-  }
+.add {
+  cursor: pointer;
+}
 
-  #cartButton {
-    position: fixed;
-    right: 16px;
-    bottom: 16px;
-    z-index: 50;
-    cursor: pointer;
-  }
+#cartButton {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  cursor: pointer;
+}
 
-  #checkout {
-    width: min(420px, 90vw);
-    max-height: 85vh;
-    color: #222;
-    background: #fff;
-  }
+#checkout {
+  width: min(420px, 90vw);
+  max-height: 85vh;
+  overflow-y: auto;
+  color: #222;
+  background: #fff;
+  border: 1px solid #b99a58;
+  border-radius: 12px;
+  padding: 22px;
+}
 
-  #checkout input,
-  #checkout select,
-  #checkout textarea {
-    width: 100%;
-    box-sizing: border-box;
-    margin-bottom: 8px;
-  }
+#checkout::backdrop {
+  background: rgba(0,0,0,0.65);
+}
 
-  .row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
+#checkout input,
+#checkout select,
+#checkout textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+  border-radius: 5px;
+}
 
-  .aurevo-guarantee {
-    max-width: 1000px;
-    margin: 25px auto;
-    padding: 22px;
-    text-align: center;
-    background: #171717;
-    color: #d8bd82;
-    border: 1px solid #b99a58;
-    border-radius: 8px;
-  }
+#checkout textarea {
+  min-height: 75px;
+}
 
-  .aurevo-guarantee h3 {
-    margin: 0 0 8px;
-    letter-spacing: 1px;
-  }
+#checkout button {
+  cursor: pointer;
+  border-radius: 5px;
+}
 
-  .aurevo-guarantee p {
-    margin: 5px 0;
-    color: #eee;
-    font-size: 14px;
-  }
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
 
-  .aurevo-offer {
-    text-align: center;
-    margin: 20px auto;
-    padding: 12px;
-    background: #b99a58;
-    color: #171717;
-    font-weight: bold;
-    letter-spacing: 1px;
-  }
+.aurevo-guarantee {
+  max-width: 1000px;
+  margin: 25px auto;
+  padding: 22px;
+  text-align: center;
+  background: #171717;
+  color: #d8bd82;
+  border: 1px solid #b99a58;
+  border-radius: 8px;
+}
 
-  .original-price {
-    text-decoration: line-through;
-    color: #888;
-    margin-right: 7px;
-  }
+.aurevo-guarantee h3 {
+  margin: 0 0 8px;
+  letter-spacing: 1px;
+}
 
-  .discount-price {
-    color: #a22;
-    font-weight: bold;
-  }
+.aurevo-guarantee p {
+  margin: 5px 0;
+  color: #eee;
+  font-size: 14px;
+}
 
-  .discount-label {
-    display: inline-block;
-    background: #a22;
-    color: white;
-    padding: 4px 8px;
-    font-size: 12px;
-    margin: 5px 0;
-  }
+.aurevo-offer {
+  text-align: center;
+  margin: 20px auto;
+  padding: 12px;
+  background: #b99a58;
+  color: #171717;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
 
-  .saving-text {
-    color: #237b43;
-    font-size: 13px;
-    font-weight: bold;
-  }
+.original-price {
+  text-decoration: line-through;
+  color: #888;
+  margin-right: 7px;
+}
+
+.discount-price {
+  color: #a22;
+  font-weight: bold;
+}
+
+.discount-label {
+  display: inline-block;
+  background: #a22;
+  color: white;
+  padding: 4px 8px;
+  font-size: 12px;
+  margin: 5px 0;
+}
+
+.saving-text {
+  color: #237b43;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.checkout-heading {
+  margin-bottom: 12px;
+}
+
+.checkout-note {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 12px;
+}
 
 </style>`);
 
 // ===== 40% OFF PROMOTION =====
+
 const offer = document.createElement("div");
 
 offer.className = "aurevo-offer";
-offer.textContent = "EXCLUSIVE AUREVO OFFER — FLAT 40% OFF ON ALL ITEMS";
+offer.textContent =
+  "EXCLUSIVE AUREVO OFFER — FLAT 40% OFF ON ALL ITEMS";
 
-// ===== 7-DAY GUARANTEE =====
+// ===== GUARANTEE SECTION =====
+// Keep this promotion only if you can honour the stated policy.
+
 const guarantee = document.createElement("section");
 
 guarantee.className = "aurevo-guarantee";
@@ -264,40 +295,73 @@ guarantee.innerHTML = `
 `;
 
 // ===== CART AND CHECKOUT =====
+
 document.body.insertAdjacentHTML("beforeend", `
 
   <button id="cartButton" type="button"></button>
 
   <dialog id="checkout">
 
-    <h3>Your Cart</h3>
+    <h3 class="checkout-heading">Your Cart & Customer Details</h3>
 
     <div id="cartItems"></div>
 
+    <p class="checkout-note">
+      Please enter your details carefully so we can process your order.
+    </p>
+
     <form id="orderForm">
 
-      <input name="customer" placeholder="Full name" required>
+      <input
+        name="customer"
+        type="text"
+        placeholder="Full name"
+        autocomplete="name"
+        required
+      >
 
       <input
         name="phone"
         type="tel"
-        placeholder="Phone, e.g. 03001234567"
+        placeholder="Phone, e.g. 03112464662"
         pattern="03[0-9]{9}"
+        title="Enter an 11-digit Pakistani mobile number starting with 03"
+        autocomplete="tel"
         required
       >
 
-      <input name="city" placeholder="City" required>
+      <input
+        name="email"
+        type="email"
+        placeholder="Email address (optional)"
+        autocomplete="email"
+      >
+
+      <input
+        name="city"
+        type="text"
+        placeholder="City"
+        autocomplete="address-level2"
+        required
+      >
 
       <textarea
         name="address"
-        placeholder="House, street, area, landmark"
+        placeholder="Complete delivery address: House, street, area, landmark"
+        autocomplete="street-address"
         required
       ></textarea>
 
-      <input name="note" placeholder="Ring size or other note (optional)">
+      <input
+        name="note"
+        type="text"
+        placeholder="Ring size or other note (optional)"
+      >
 
-      <select name="payment">
-        ${PAYMENT_METHODS.map((m) => `<option>${m}</option>`).join("")}
+      <select name="payment" required>
+        ${PAYMENT_METHODS.map(
+          (m) => `<option value="${m}">${m}</option>`
+        ).join("")}
       </select>
 
       <button id="send" type="submit">
@@ -311,11 +375,13 @@ document.body.insertAdjacentHTML("beforeend", `
     </button>
 
   </dialog>
+
 `);
 
 const dialog = document.getElementById("checkout");
 
 // ===== CART FUNCTIONS =====
+
 const chosen = () =>
   products.filter((p) => cart[p.name] > 0);
 
@@ -340,6 +406,7 @@ function changeQuantity(name, amount) {
 }
 
 // ===== DISPLAY CART =====
+
 function showCart() {
 
   const count = chosen().reduce(
@@ -362,8 +429,8 @@ function showCart() {
       <div class="row">
         <span>${p.name} × ${cart[p.name]}</span>
         <span>
-          <button type="button">−</button>
-          <button type="button">+</button>
+          <button type="button" aria-label="Remove one">−</button>
+          <button type="button" aria-label="Add one">+</button>
         </span>
       </div>
     `);
@@ -377,17 +444,22 @@ function showCart() {
   });
 
   if (count) {
+
     box.insertAdjacentHTML("beforeend", `
       <p>
+        Subtotal: ${rs(subtotal())}
+        <br>
         Delivery: ${rs(DELIVERY_FEE)}
         <br>
         <strong>Total: ${rs(subtotal() + DELIVERY_FEE)}</strong>
       </p>
     `);
+
   }
 }
 
 // ===== SEARCH =====
+
 const tools = document.createElement("div");
 
 tools.className = "tools";
@@ -403,6 +475,7 @@ tools.innerHTML = `
 const search = tools.querySelector("input");
 
 // ===== DISPLAY PRODUCTS =====
+
 function showProducts() {
 
   const word = search.value.toLowerCase();
@@ -456,11 +529,9 @@ function showProducts() {
         </p>
 
         <div class="product-bottom">
-
           <button type="button" class="add">
             Add to cart
           </button>
-
         </div>
 
       </div>
@@ -475,6 +546,7 @@ function showProducts() {
 }
 
 // ===== CATEGORY BUTTONS =====
+
 Object.entries(FILTERS).forEach(([type, label]) => {
 
   const button = document.createElement("button");
@@ -504,69 +576,116 @@ Object.entries(FILTERS).forEach(([type, label]) => {
 });
 
 // ===== SEARCH FUNCTION =====
+
 search.oninput = showProducts;
 
-// Add promotion and guarantee above products
+// ===== ADD PROMOTION AND FILTERS =====
+
 grid.before(tools);
 tools.before(guarantee);
 guarantee.before(offer);
 
-// ===== CHECKOUT BUTTON =====
-document.getElementById("cartButton").onclick = () =>
+// ===== CHECKOUT BUTTONS =====
+
+document.getElementById("cartButton").onclick = () => {
+  showCart();
   dialog.showModal();
+};
 
 document.getElementById("close").onclick = () =>
   dialog.close();
 
-// ===== WHATSAPP ORDER =====
+// ===== WHATSAPP ORDER SUBMISSION =====
+
 document.getElementById("orderForm").onsubmit = (event) => {
 
   event.preventDefault();
 
   if (!chosen().length) {
-    return alert("Your cart is empty.");
+    alert("Your cart is empty. Please add a product first.");
+    return;
   }
 
   const f = new FormData(event.target);
 
+  // Get customer information.
+  const customerName = f.get("customer");
+  const customerPhone = f.get("phone");
+  const customerEmail = f.get("email") || "Not provided";
+  const customerCity = f.get("city");
+  const customerAddress = f.get("address");
+  const customerNote = f.get("note") || "None";
+  const paymentMethod = f.get("payment");
+
+  // Prepare product details.
   const items = chosen()
     .map((p) =>
-      `${p.name} x ${cart[p.name]} | Original: ${rs(p.originalPrice)} | 40% OFF | Sale price: ${rs(p.price)}`
+      `${p.name} x ${cart[p.name]}
+Original price: ${rs(p.originalPrice)}
+Discount: ${p.discount}%
+Sale price: ${rs(p.price)}
+Line total: ${rs(p.price * cart[p.name])}`
     )
-    .join("\n");
+    .join("\n\n");
 
-  const message = `New AUREVO Order
+  // Create complete order message.
+  const message = `NEW AUREVO ORDER
+----------------------------
+
+CUSTOMER DETAILS
+
+Name: ${customerName}
+Phone: ${customerPhone}
+Email: ${customerEmail}
+City: ${customerCity}
+Delivery Address: ${customerAddress}
+
+----------------------------
+
+ORDER DETAILS
 
 ${items}
 
-Delivery: ${rs(DELIVERY_FEE)}
-Total: ${rs(subtotal() + DELIVERY_FEE)}
+----------------------------
 
-Name: ${f.get("customer")}
-Phone: ${f.get("phone")}
-City: ${f.get("city")}
-Address: ${f.get("address")}
-Note: ${f.get("note")}
-Payment: ${f.get("payment")}`;
+PAYMENT DETAILS
 
-  window.location.href =
+Subtotal: ${rs(subtotal())}
+Delivery Fee: ${rs(DELIVERY_FEE)}
+Total Amount: ${rs(subtotal() + DELIVERY_FEE)}
+Payment Method: ${paymentMethod}
+
+Additional Note: ${customerNote}
+
+----------------------------
+Thank you for choosing AUREVO!
+The Art of Everyday Luxury.`;
+
+  // Open WhatsApp with the complete order message.
+  const whatsappURL =
     `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+  window.open(whatsappURL, "_blank");
 
 };
 
 // ===== INITIALIZE WEBSITE =====
+
 showProducts();
 showCart();
 
-// Contact button
+// ===== CONTACT BUTTON =====
+
 document.getElementById("contactButton").href =
   `https://wa.me/${WHATSAPP_NUMBER}`;
 
-// Current year
+// ===== CURRENT YEAR =====
+
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
-// Mobile navigation
+// ===== MOBILE NAVIGATION =====
+
 document.getElementById("menuToggle").onclick = () =>
   document.getElementById("navLinks").classList.toggle("open");
 
